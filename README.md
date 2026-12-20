@@ -47,8 +47,9 @@ Topic ──► 🧭 Planner ──► Research questions
 
 Run the project locally (steps below) and open the animated dark-glass dashboard at
 **http://localhost:8000** — or simply open `dashboard.html` directly in your browser
-for demo mode. To add screenshots to this README on GitHub, save images under
-`docs/` and reference them like `![Dashboard](docs/dashboard.png)`.
+for demo mode.
+
+![Dashboard](docs/dashboard.png)
 
 ## 🚀 Installation
 
