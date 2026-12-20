@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>
+<title>Multi-Agent AI Research — S Thomas</title><meta property=og:title content='Multi-Agent AI Research — S Thomas AI/ML Engineer'>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#070b1a;color:#eef2ff;overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 9s ease-in-out infinite alternate;z-index:0}
+.b1{width:420px;height:420px;background:#6d28d9;left:-120px;top:-120px}.b2{width:380px;height:380px;background:#0891b2;right:-100px;bottom:-120px;animation-delay:2s}
+@keyframes float{to{transform:translate(60px,40px) scale(1.15)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:42px 20px 70px}
+.hero{animation:rise .8s ease both}.badge{display:inline-block;padding:7px 13px;border:1px solid #67e8f9;border-radius:999px;color:#a5f3fc;font-size:13px;letter-spacing:.12em}
+h1{font-size:clamp(38px,7vw,72px);line-height:.95;margin:18px 0;background:linear-gradient(90deg,#fff,#a5b4fc,#67e8f9);-webkit-background-clip:text;color:transparent}
+.sub{color:#cbd5e1;font-size:18px;max-width:760px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:28px 0}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;backdrop-filter:blur(14px);animation:rise .8s ease both;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:#67e8f9}
+.big{font-size:38px;font-weight:800;color:#67e8f9}button{background:linear-gradient(90deg,#7c3aed,#06b6d4);color:white;border:0;padding:13px 20px;border-radius:14px;font-weight:700;cursor:pointer;transition:.25s}button:hover{transform:scale(1.04)}
+input,textarea,select{width:100%;padding:13px;border-radius:13px;border:1px solid #334155;background:#0f172a;color:#fff;margin:8px 0 14px}
+pre{white-space:pre-wrap;background:#020617;border:1px solid #1e293b;padding:18px;border-radius:16px;line-height:1.55;min-height:90px}
+.bar{height:10px;background:#1e293b;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a78bfa,#22d3ee);transition:width 1s ease}
+.tag{display:inline-block;background:#1e293b;padding:6px 10px;border-radius:99px;margin:4px;color:#bae6fd}
+footer{color:#94a3b8;margin-top:34px}
+</style></head><body><div class='blob b1'></div><div class='blob b2'></div><main>
+<section class=hero><span class=badge>GENERATIVE AI · LLM AGENTS</span><h1>Multi-Agent AI Research</h1><p class=sub>Planner, Researcher, Analyst and Writer agents collaborate to produce a grounded research report. Fully offline demo; optional LLM polishing when an API key is configured.</p></section><div class=grid><div class=card><div class=big>4</div><p>Specialised agents</p></div><div class=card><div class=big>TF-IDF</div><p>Grounded retrieval</p></div><div class=card><div class=big>Offline</div><p>No API key needed</p></div></div>
+<div class=card><h2>Research a topic</h2><input id=topic value='computer vision face recognition'><button onclick=run()>Run agents</button><div id=tags></div><pre id=out>Agents ready…</pre></div>
+<footer>Built by S Thomas · Final-year B.Tech CSE 2027 · Python · Machine Learning · Generative AI</footer></main>
+<script>async function run(){out.textContent='Planner → Researcher → Analyst → Writer…';
+try{let r=await fetch('/api/research?topic='+encodeURIComponent(topic.value));if(r.ok){let d=await r.json();
+tags.innerHTML=d.key_terms.map(t=>'<span class=tag>'+t+'</span>').join('');out.textContent=d.report;return}}catch(e){}
+out.textContent='# Research Report: '+topic.value+'\n\nRun: python3 server.py for the live Python agents, or open via the local server.\nAgents: Planner, Researcher, Analyst, Writer.'}</script></body></html>
